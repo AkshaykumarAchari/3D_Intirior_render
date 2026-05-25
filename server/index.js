@@ -4,7 +4,8 @@ const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
 const { verifyToken, verifySocketToken } = require('./auth');
-const { addGenerationJob, initializeWorker } = require('./queue');
+const { addGenerationJob } = require('./queue');
+const { initializeAiWorker } = require('./aiWorker');
 
 const app = express();
 const server = http.createServer(app);
@@ -25,13 +26,16 @@ const io = new Server(server, {
 // Middleware: Authenticate all WebSocket connections
 io.use(verifySocketToken);
 
-// Map to keep track of tenant rooms
-// Using rooms allows us to broadcast updates specifically to a tenant's users
+// Handle WebSocket connections
 io.on('connection', (socket) => {
   const { id: userId, tenantId } = socket.user;
   console.log(`User ${userId} connected for tenant ${tenantId}`);
 
-  // Join a room specific to the tenant to isolate events
+  // Join a room specific to the user to stream progressive chunks directly to them
+  const userRoom = `user_${userId}`;
+  socket.join(userRoom);
+
+  // Optional: Also join a tenant room for tenant-wide broadcasts
   const tenantRoom = `tenant_${tenantId}`;
   socket.join(tenantRoom);
 
@@ -48,19 +52,20 @@ app.get('/health', (req, res) => {
 // Protected route to start an AI generation job
 app.post('/api/generate', verifyToken, async (req, res) => {
   try {
-    const { tenantId } = req.user;
-    const { imageId, targetMaterial } = req.body;
+    const { id: userId, tenantId } = req.user;
+    const { text_prompt, original_image_url, mask_data } = req.body;
 
-    if (!imageId || !targetMaterial) {
-      return res.status(400).json({ error: 'Missing required parameters' });
+    if (!text_prompt || !original_image_url) {
+      return res.status(400).json({ error: 'Missing required parameters (text_prompt, original_image_url)' });
     }
 
-    // Add job to BullMQ
+    // Add job to BullMQ, passing the exact required payload structure
     const job = await addGenerationJob({
-      userId: req.user.id,
-      tenantId: tenantId,
-      imageId,
-      targetMaterial,
+      userId: userId,
+      tenant_id: tenantId,
+      text_prompt,
+      original_image_url,
+      mask_data: mask_data || null, // Optional, depending on if SAM ran successfully
       timestamp: Date.now()
     });
 
@@ -74,27 +79,8 @@ app.post('/api/generate', verifyToken, async (req, res) => {
   }
 });
 
-// Initialize the BullMQ worker
-// In a real production setup, workers might run in separate Node processes,
-// but for this architecture, we run it in the same process for simplicity.
-const updateProgressCallback = (jobId, tenantId, progress, data) => {
-  const tenantRoom = `tenant_${tenantId}`;
-
-  if (progress === 100) {
-    io.to(tenantRoom).emit('swap_complete', {
-      jobId,
-      finalImage: `https://mock-storage.com/${tenantId}/render.jpg`
-    });
-  } else {
-    io.to(tenantRoom).emit('chunk_received', {
-      jobId,
-      progress,
-      data
-    });
-  }
-};
-
-initializeWorker(updateProgressCallback);
+// Initialize the robust AI worker and pass the Socket.io instance for direct event emission
+initializeAiWorker(io);
 
 // Start server
 const PORT = process.env.PORT || 3001;
