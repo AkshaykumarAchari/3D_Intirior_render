@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Testing Artifacts
+*.log
+dashboard_screenshot.png
+dump.rdb

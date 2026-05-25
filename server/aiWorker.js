@@ -20,7 +20,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
  * @returns {Promise<string>} - The final generated image URL
  */
 const mockServerlessGpuCall = async (payload, onProgress) => {
-  const { text_prompt, original_image_url, mask_data } = payload;
+  const { text_prompt } = payload;
   console.log(`[GPU Mock] Starting generation for prompt: "${text_prompt}"`);
 
   // Simulate network latency and processing time
@@ -47,7 +47,7 @@ const mockServerlessGpuCall = async (payload, onProgress) => {
  */
 const initializeAiWorker = (io) => {
   const worker = new Worker('ai-generation', async (job) => {
-    const { userId, tenant_id, original_image_url, mask_data, text_prompt } = job.data;
+    const { userId, tenant_id, text_prompt } = job.data;
     console.log(`[AI Worker] Processing job ${job.id} for user ${userId} in tenant ${tenant_id}`);
 
     // The user's specific room
