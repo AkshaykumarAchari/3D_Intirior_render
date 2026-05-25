@@ -6,7 +6,7 @@ import { Loader2, AlertCircle } from 'lucide-react';
 import './CanvasViewer.css';
 
 // In a real application, this would be fetched from your auth provider context
-const MOCK_JWT_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJ0ZW5hbnRfaWQiOiJ0ZW5hbnRfYWNtZSJ9.mock_signature_for_testing';
+const MOCK_JWT_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwidGVuYW50X2lkIjoidGVuYW50X2FjbWUiLCJpYXQiOjE3Nzk3Mzg4ODF9._unluHJQCJFrlN79Y61jkM0n_juvRQxF1PnGRJ6T2y8';
 
 const CanvasViewer = () => {
   const mountRef = useRef(null);
