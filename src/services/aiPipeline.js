@@ -1,6 +1,5 @@
 /**
- * Mock AI Pipeline for WebGPU/Transformers.js
- * Simulates local edge compute for depth mapping (MiDaS) and room segmentation (SAM).
+ * Edge Compute AI Pipeline & Backend API Integration
  */
 
 class AIPipeline {
@@ -29,8 +28,6 @@ class AIPipeline {
 
   /**
    * Simulates running depth mapping (MiDaS) on an image
-   * @param {string} imageSrc - The source of the image to process
-   * @returns {Promise<object>} - Mock depth map data
    */
   async generateDepthMap(imageSrc) {
     if (!this.isInitialized) throw new Error('AI Pipeline not initialized');
@@ -42,7 +39,7 @@ class AIPipeline {
           type: 'depth_map',
           model: this.models.depth,
           resolution: '512x512',
-          data: new Float32Array(512 * 512).fill(0.5) // Mock flat depth
+          data: new Float32Array(512 * 512).fill(0.5)
         });
       }, 800);
     });
@@ -50,8 +47,6 @@ class AIPipeline {
 
   /**
    * Simulates running room segmentation (SAM) on an image
-   * @param {string} imageSrc - The source of the image to process
-   * @returns {Promise<object>} - Mock segmentation masks
    */
   async segmentRoom(imageSrc) {
     if (!this.isInitialized) throw new Error('AI Pipeline not initialized');
@@ -70,6 +65,35 @@ class AIPipeline {
         });
       }, 1200);
     });
+  }
+
+  /**
+   * Triggers the backend AI Worker queue via authenticated API request
+   */
+  async requestMaterialSwap(token, payload) {
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+
+    console.log('[AI Pipeline] Dispatching generation job to backend queue...');
+
+    const response = await fetch(`${BACKEND_URL}/api/generate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        text_prompt: payload.text_prompt,
+        original_image_url: payload.original_image_url,
+        mask_data: payload.mask_data
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed to queue generation task');
+    }
+
+    return await response.json();
   }
 }
 

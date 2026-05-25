@@ -1,15 +1,15 @@
+import { io } from 'socket.io-client';
+
 /**
- * Mock WebSocket Service
- * Simulates connecting to a Redis-backed WebSocket backend to receive fast,
+ * Real WebSocket Service
+ * Connects to the Node.js WebSocket backend to receive fast,
  * progressive image chunks from serverless GPU workers.
  */
 
 class SocketService {
   constructor() {
-    this.connected = false;
-    this.tenantToken = null;
+    this.socket = null;
     this.listeners = {};
-    this.mockInterval = null;
   }
 
   /**
@@ -22,60 +22,53 @@ class SocketService {
       return;
     }
 
-    this.tenantToken = token;
-    console.log(`[Socket] Connecting with tenant token: ${token.substring(0, 10)}...`);
+    console.log(`[Socket] Connecting with tenant token...`);
 
-    // Simulate connection delay
-    setTimeout(() => {
-      this.connected = true;
-      console.log('[Socket] Connected successfully.');
+    // Connect to the actual Node.js backend
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+
+    this.socket = io(BACKEND_URL, {
+      auth: {
+        token: token
+      }
+    });
+
+    this.socket.on('connect', () => {
+      console.log('[Socket] Connected successfully to backend.');
       this.emit('connected', { status: 'ok' });
-    }, 500);
+    });
+
+    this.socket.on('disconnect', () => {
+      console.log('[Socket] Disconnected from backend.');
+      this.emit('disconnected');
+    });
+
+    this.socket.on('connect_error', (err) => {
+      console.error('[Socket] Connection error:', err.message);
+      this.emit('error', err);
+    });
+
+    // Listen for progress chunks from the AI worker
+    this.socket.on('generation_progress', (data) => {
+      this.emit('generation_progress', data);
+    });
+
+    // Listen for completion
+    this.socket.on('generation_complete', (data) => {
+      this.emit('generation_complete', data);
+    });
+
+    // Listen for errors from the worker
+    this.socket.on('generation_error', (data) => {
+      this.emit('generation_error', data);
+    });
   }
 
   disconnect() {
-    this.connected = false;
-    this.tenantToken = null;
-    if (this.mockInterval) clearInterval(this.mockInterval);
-    console.log('[Socket] Disconnected.');
-    this.emit('disconnected');
-  }
-
-  /**
-   * Simulates requesting a material swap and receiving progressive image chunks.
-   * @param {object} payload - The swap request details (e.g., target material)
-   */
-  requestMaterialSwap(payload) {
-    if (!this.connected) {
-      console.error('[Socket] Cannot request swap: Not connected.');
-      return;
+    if (this.socket) {
+      this.socket.disconnect();
+      this.socket = null;
     }
-
-    console.log('[Socket] Requesting material swap:', payload);
-    this.emit('swap_started');
-
-    let chunkCount = 0;
-    const totalChunks = 5;
-
-    // Simulate progressive streaming of image chunks
-    this.mockInterval = setInterval(() => {
-      chunkCount++;
-      const progress = (chunkCount / totalChunks) * 100;
-
-      this.emit('chunk_received', {
-        chunkId: chunkCount,
-        progress: progress,
-        // In reality, this would be a binary chunk or base64 partial image
-        data: `mock_image_data_chunk_${chunkCount}`
-      });
-
-      if (chunkCount >= totalChunks) {
-        clearInterval(this.mockInterval);
-        this.emit('swap_complete', {
-          finalImage: 'https://via.placeholder.com/800x600?text=Rendered+Room'
-        });
-      }
-    }, 400); // Send a chunk every 400ms
   }
 
   on(event, callback) {
