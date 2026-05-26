@@ -14,12 +14,14 @@ async function sendReport() {
     },
   });
 
+  const tunnelUrl = process.argv[2] || "http://localhost:5173";
+
   const message = {
     from: '"Automated Agent" <agent@ai-saas.com>',
     to: "akshaykumaraj805@gmail.com",
-    subject: "Automated Status Report - AI SaaS Frontend",
-    text: "This is an automated status report indicating the current phase completion or blocking issues for the AI SaaS dashboard.",
-    html: "<p>This is an automated status report indicating the current phase completion or blocking issues for the AI SaaS dashboard.</p>",
+    subject: "🚀 YOUR LIVE SAAS MVP IS READY TO TEST",
+    text: `Your live SaaS MVP is ready to test. You can access the public tunnel here: ${tunnelUrl}`,
+    html: `<p>Your live SaaS MVP is ready to test. You can access the public tunnel here: <a href="${tunnelUrl}">${tunnelUrl}</a></p>`,
   };
 
   try {
