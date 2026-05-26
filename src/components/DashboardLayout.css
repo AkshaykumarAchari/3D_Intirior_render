@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.25rem;
+  border-radius: 4px;
 }
 
 .icon-button:hover {
@@ -48,8 +48,8 @@
 }
 
 .avatar {
-  width: 2rem;
-  height: 2rem;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: var(--bg-tertiary);
   display: flex;
@@ -62,7 +62,7 @@
 .sidebar {
   position: fixed;
   top: 0;
-  left: calc(var(--sidebar-width) * -1);
+  left: -250px;
   width: var(--sidebar-width);
   height: 100vh;
   background-color: var(--bg-secondary);
@@ -119,8 +119,8 @@
 
 .nav-item.active a {
   background-color: var(--accent-color);
-  color: var(--text-primary);
-  border-left: 0.25rem solid var(--text-primary);
+  color: white;
+  border-left: 4px solid white;
 }
 
 .sidebar-footer {
@@ -150,7 +150,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.5); /* using an rgb approximation based on var(--bg-primary) which is #0f172a */
+  background-color: rgba(0, 0, 0, 0.5);
   z-index: 15;
 }
 
