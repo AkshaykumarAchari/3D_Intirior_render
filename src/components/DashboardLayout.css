@@ -27,7 +27,7 @@
 
 .logo {
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: var(--font-size-lg);
   color: var(--text-primary);
 }
 
@@ -135,11 +135,11 @@
 
 .tenant-name {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
 }
 
 .tenant-role {
-  font-size: 0.8rem;
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
 }
 
@@ -176,7 +176,7 @@
 }
 
 /* Desktop Styles */
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .dashboard-container {
     flex-direction: row;
   }
@@ -218,7 +218,7 @@
   }
 
   .header-title {
-    font-size: 1.25rem;
+    font-size: var(--font-size-lg);
     font-weight: 600;
   }
 
@@ -229,7 +229,7 @@
   }
 
   .user-name {
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
   }
 
