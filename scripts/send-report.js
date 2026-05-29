@@ -14,6 +14,7 @@ async function sendReport() {
     },
   });
 
+  // eslint-disable-next-line no-undef
   const tunnelUrl = process.argv[2] || "http://localhost:5173";
 
   const message = {

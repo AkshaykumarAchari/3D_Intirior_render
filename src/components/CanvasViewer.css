@@ -13,7 +13,7 @@
   flex-direction: column;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .viewer-container {
     min-height: 37.5rem;
   }

@@ -19,9 +19,9 @@
   --spacing-xl: 2rem;
 
   /* Layout */
-  --max-width: 1440px;
-  --sidebar-width: 250px;
-  --header-height: 60px;
+  --max-width: 90rem;
+  --sidebar-width: 15.625rem;
+  --header-height: 3.75rem;
 }
 
 * {
@@ -50,8 +50,8 @@ body {
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
 }
 
 ::-webkit-scrollbar-track {
@@ -60,7 +60,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--bg-tertiary);
-  border-radius: 4px;
+  border-radius: 0.25rem;
 }
 
 ::-webkit-scrollbar-thumb:hover {
