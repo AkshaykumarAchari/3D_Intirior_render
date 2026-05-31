@@ -55,9 +55,14 @@
   backdrop-filter: blur(4px);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: 9999rem;
-  font-size: 0.8rem;
+  font-size: var(--font-size-sm);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
+}
+
+.status-text {
+  font-weight: 500;
+  letter-spacing: 0.025em;
 }
 
 .status-dot {
