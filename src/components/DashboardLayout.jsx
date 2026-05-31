@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Home, Image as ImageIcon, Settings, User, X } from 'lucide-react';
+import { Menu, LayoutDashboard, FolderOpen, Settings, User, LogOut, X } from 'lucide-react';
 import './DashboardLayout.css';
 
 const DashboardLayout = ({ children }) => {
@@ -35,13 +35,13 @@ const DashboardLayout = ({ children }) => {
           <ul>
             <li className="nav-item active">
               <a href="#">
-                <Home size={20} />
+                <LayoutDashboard size={20} />
                 <span>Dashboard</span>
               </a>
             </li>
             <li className="nav-item">
               <a href="#">
-                <ImageIcon size={20} />
+                <FolderOpen size={20} />
                 <span>Projects</span>
               </a>
             </li>
@@ -59,6 +59,10 @@ const DashboardLayout = ({ children }) => {
             <div className="tenant-name">Acme Interiors</div>
             <div className="tenant-role">Admin</div>
           </div>
+          <button className="logout-button">
+            <LogOut size={16} />
+            <span>Logout</span>
+          </button>
         </div>
       </aside>
 

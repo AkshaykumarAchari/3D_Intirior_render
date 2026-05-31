@@ -177,7 +177,7 @@ const CanvasViewer = () => {
       <div className="viewer-hud">
         <div className="status-badge">
           <div className={`status-dot ${statusText === 'Ready' ? 'ready' : 'busy'}`}></div>
-          {statusText}
+          <span className="status-text">{statusText}</span>
         </div>
 
         <div className="controls">
@@ -198,7 +198,14 @@ const CanvasViewer = () => {
       {/* Progress Bar Overlay */}
       {isProcessing && progress > 0 && (
         <div className="progress-container">
-          <div className="progress-bar" style={{ width: `${progress}%` }}></div>
+          <div
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            className="progress-bar"
+            style={{ width: `${progress}%` }}
+          ></div>
         </div>
       )}
     </div>
