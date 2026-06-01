@@ -1,12 +1,20 @@
 import { useState } from 'react';
-import { Menu, Home, Image as ImageIcon, Settings, User, X } from 'lucide-react';
+import { Menu, Home, Image as ImageIcon, Settings, User, X, Orbit } from 'lucide-react';
 import './DashboardLayout.css';
 
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = ({ children, activeTab, onTabChange }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
+  };
+
+  const handleTabClick = (tabId, e) => {
+    e.preventDefault();
+    if (onTabChange) {
+      onTabChange(tabId);
+    }
+    setSidebarOpen(false); // Close sidebar on mobile after clicking
   };
 
   return (
@@ -33,20 +41,26 @@ const DashboardLayout = ({ children }) => {
 
         <nav className="sidebar-nav">
           <ul>
-            <li className="nav-item active">
-              <a href="#">
+            <li className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => handleTabClick('dashboard', e)}>
                 <Home size={20} />
                 <span>Dashboard</span>
               </a>
             </li>
-            <li className="nav-item">
-              <a href="#">
+            <li className={`nav-item ${activeTab === 'projects' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => handleTabClick('projects', e)}>
                 <ImageIcon size={20} />
                 <span>Projects</span>
               </a>
             </li>
-            <li className="nav-item">
-              <a href="#">
+            <li className={`nav-item ${activeTab === '3d-rendering' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => handleTabClick('3d-rendering', e)}>
+                <Orbit size={20} />
+                <span>3D Rendering</span>
+              </a>
+            </li>
+            <li className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`}>
+              <a href="#" onClick={(e) => handleTabClick('settings', e)}>
                 <Settings size={20} />
                 <span>Settings</span>
               </a>
