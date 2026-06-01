@@ -14,6 +14,7 @@ async function sendReport() {
     },
   });
 
+  /* global process */
   const tunnelUrl = process.argv[2] || "http://localhost:5173";
 
   const message = {
@@ -30,7 +31,7 @@ async function sendReport() {
     console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
   } catch (error) {
     console.error("Error sending report:", error);
-    // eslint-disable-next-line no-undef
+
     process.exit(1);
   }
 }
