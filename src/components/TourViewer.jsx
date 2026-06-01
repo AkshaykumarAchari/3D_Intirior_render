@@ -287,7 +287,10 @@ const TourViewer = ({ editMode }) => {
                 if (!editMode) handleHotspotClick(hs.targetRoomId);
               }}
             >
-              <div className="ring-inner"></div>
+              <svg viewBox="0 0 40 40" className="ring-svg">
+                <circle cx="20" cy="20" r="18" fill="transparent" stroke="currentColor" strokeWidth="2" />
+                <circle cx="20" cy="20" r="4" fill="currentColor" />
+              </svg>
             </div>
           )
         ))}
@@ -306,13 +309,13 @@ const TourViewer = ({ editMode }) => {
               <div className="pin-dot"></div>
               {activePin === pin && (
                 <div className="info-popup">
+                  <img src={pin.materialUrl} alt={pin.title} className="material-preview" />
                   <div className="popup-header">
                     <h4>{pin.title}</h4>
                     <button className="close-btn" onClick={(e) => { e.stopPropagation(); setActivePin(null); }}>×</button>
                   </div>
                   <div className="popup-body">
                     <p>{pin.description}</p>
-                    <img src={pin.materialUrl} alt={pin.title} className="material-preview" />
                   </div>
                 </div>
               )}
