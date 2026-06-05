@@ -17,7 +17,7 @@ function App() {
           </div>
 
           {/* The Live Pseudo-3D Viewer */}
-          <div style={{ flex: 1, position: 'relative' }}>
+          <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
             <CanvasViewer />
           </div>
         </div>

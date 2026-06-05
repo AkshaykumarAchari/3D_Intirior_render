@@ -29,10 +29,10 @@
 
 .three-d-workspace {
   flex: 1;
+  min-height: 0;
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 0.5rem;
   overflow: hidden;
-  background-color: var(--surface-2);
+  background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  min-height: 400px;
 }

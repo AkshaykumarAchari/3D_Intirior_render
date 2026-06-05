@@ -10,6 +10,8 @@
   --accent-color: #3b82f6;
   --accent-hover: #2563eb;
   --border-color: #334155;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
