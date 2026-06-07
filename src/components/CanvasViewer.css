@@ -52,7 +52,7 @@
   align-items: center;
   gap: var(--spacing-sm);
   background-color: rgba(30, 41, 59, 0.8);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(0.25rem);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: 9999rem;
   font-size: 0.8rem;
