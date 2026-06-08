@@ -201,7 +201,7 @@ const TourViewer = ({ editMode }) => {
       texture.dispose();
       renderer.dispose();
     };
-  }, [updateProjections]);
+  }, [updateProjections, currentRoom.color]);
 
   // Update room texture when currentRoom changes
   useEffect(() => {

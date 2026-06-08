@@ -14,7 +14,7 @@ async function sendReport() {
     },
   });
 
-  /* global process */
+
   const tunnelUrl = process.argv[2] || "http://localhost:5173";
 
   const message = {
