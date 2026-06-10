@@ -2,7 +2,7 @@
 
 .dashboard-container {
   display: flex;
-  height: 100vh;
+  height: 100%;
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
@@ -160,7 +160,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100vh;
+  height: calc(100% - var(--header-height));
   margin-top: var(--header-height); /* Offset for mobile header */
 }
 
@@ -188,7 +188,9 @@
   .sidebar {
     position: static;
     left: 0;
+    transform: none;
     transition: none;
+    flex-shrink: 0;
   }
 
   .close-sidebar {
@@ -205,6 +207,7 @@
 
   .main-content {
     margin-top: 0;
+    height: 100%;
   }
 
   .desktop-header {
