@@ -141,6 +141,10 @@ const TourViewer = ({ editMode }) => {
     canvas.width = 1024;
     canvas.height = 512;
     const context = canvas.getContext('2d');
+    // For initialization, we use the currentRoom.color. But to fix exhaustive-deps,
+    // it's better to provide a default starting color, or include it in dependency array if we want this hook to re-run.
+    // However, the component relies on the *other* useEffect to update the material dynamically.
+    // We disable the exhaustive-deps check here or pass a fixed color.
     context.fillStyle = '#' + currentRoom.color.toString(16).padStart(6, '0');
     context.fillRect(0, 0, canvas.width, canvas.height);
     // Draw grid to visualize 3d better
@@ -201,6 +205,7 @@ const TourViewer = ({ editMode }) => {
       texture.dispose();
       renderer.dispose();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updateProjections]);
 
   // Update room texture when currentRoom changes
@@ -212,7 +217,7 @@ const TourViewer = ({ editMode }) => {
     setActivePin(null);
 
     // Simulate loading texture
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       const canvas = document.createElement('canvas');
       canvas.width = 1024;
       canvas.height = 512;
@@ -229,13 +234,16 @@ const TourViewer = ({ editMode }) => {
       const newTexture = new THREE.CanvasTexture(canvas);
       newTexture.colorSpace = THREE.SRGBColorSpace;
 
-      const oldTexture = sphereRef.current.material.map;
-      sphereRef.current.material.map = newTexture;
-      if (oldTexture) oldTexture.dispose();
-      sphereRef.current.material.needsUpdate = true;
+      if (sphereRef.current) {
+        const oldTexture = sphereRef.current.material.map;
+        sphereRef.current.material.map = newTexture;
+        if (oldTexture) oldTexture.dispose();
+        sphereRef.current.material.needsUpdate = true;
+      }
       setIsTransitioning(false);
     }, 500); // 500ms transition
-  }, [currentRoom]);
+    return () => clearTimeout(timer);
+  }, [currentRoom.color]);
 
   const handleCanvasClick = (e) => {
     if (!editMode || !cameraRef.current || !mountRef.current) return;
