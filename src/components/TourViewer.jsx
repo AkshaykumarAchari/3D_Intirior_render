@@ -201,6 +201,7 @@ const TourViewer = ({ editMode }) => {
       texture.dispose();
       renderer.dispose();
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updateProjections]);
 
   // Update room texture when currentRoom changes
@@ -235,7 +236,7 @@ const TourViewer = ({ editMode }) => {
       sphereRef.current.material.needsUpdate = true;
       setIsTransitioning(false);
     }, 500); // 500ms transition
-  }, [currentRoom]);
+  }, [currentRoom, currentRoom.color]);
 
   const handleCanvasClick = (e) => {
     if (!editMode || !cameraRef.current || !mountRef.current) return;

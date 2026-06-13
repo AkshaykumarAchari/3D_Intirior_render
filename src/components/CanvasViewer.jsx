@@ -30,8 +30,8 @@ const CanvasViewer = () => {
       await aiPipeline.initialize();
 
       setStatusText('Connecting to WebSocket...');
-      // Mock JWT token
-      socketService.connect('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.tenant_acme');
+      // Dynamic JWT token from environment
+      socketService.connect(import.meta.env.VITE_TENANT_ID || 'fallback_for_dev');
 
       setStatusText('Ready');
     };
