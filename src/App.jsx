@@ -8,6 +8,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
 
   return (
+    <div className="app-container">
     <DashboardLayout activeTab={activeTab} onTabChange={setActiveTab}>
       {activeTab === 'dashboard' && (
         <div className="viewer-section" style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -30,6 +31,7 @@ function App() {
         </div>
       )}
     </DashboardLayout>
+    </div>
   );
 }
 
