@@ -2,12 +2,10 @@
 
 .dashboard-container {
   display: flex;
-  height: 100vh;
+  height: 100%;
   width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  flex: 1;
   overflow: hidden;
-  background-color: var(--bg-primary);
 }
 
 /* Mobile Header */
@@ -20,7 +18,7 @@
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
   width: 100%;
-  position: fixed;
+  position: absolute;
   top: 0;
   z-index: 10;
 }
@@ -60,15 +58,15 @@
 
 /* Sidebar */
 .sidebar {
-  position: fixed;
+  position: absolute;
   top: 0;
-  left: calc(var(--sidebar-width) * -1);
-  width: var(--sidebar-width);
-  height: 100vh;
+  left: -100%;
+  width: 280px;
+  height: 100%;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
   transition: left 0.3s ease;
-  z-index: 20;
+  z-index: 30;
   display: flex;
   flex-direction: column;
 }
@@ -145,13 +143,13 @@
 
 /* Sidebar Overlay */
 .sidebar-overlay {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.5); /* using an rgb approximation based on var(--bg-primary) which is #0f172a */
-  z-index: 15;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 20;
 }
 
 /* Main Content */
@@ -160,8 +158,9 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   margin-top: var(--header-height); /* Offset for mobile header */
+  position: relative;
 }
 
 .desktop-header {
@@ -188,6 +187,7 @@
   .sidebar {
     position: static;
     left: 0;
+    width: var(--sidebar-width-desktop);
     transition: none;
   }
 
