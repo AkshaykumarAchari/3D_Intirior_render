@@ -45,6 +45,30 @@
 
 .controls {
   pointer-events: auto; /* ...except for controls */
+  display: flex;
+  align-items: center;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.upload-btn {
+  margin-right: var(--spacing-sm);
+}
+
+.material-select {
+  margin-right: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: 0.25rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.material-select:focus {
+  outline: none;
+  border-color: var(--accent-color);
 }
 
 .status-badge {
