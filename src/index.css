@@ -32,11 +32,22 @@
 
 body {
   font-family: var(--font-family);
+  font-size: 0.875rem; /* 14px equivalent */
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
 }
 
 /* Base utility classes */

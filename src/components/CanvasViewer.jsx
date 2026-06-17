@@ -2,14 +2,16 @@ import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { aiPipeline } from '../services/aiPipeline';
 import { socketService } from '../services/socketService';
-import { Loader2 } from 'lucide-react';
+import { Loader2, UploadCloud } from 'lucide-react';
 import './CanvasViewer.css';
 
 const CanvasViewer = () => {
   const mountRef = useRef(null);
+  const fileInputRef = useRef(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [statusText, setStatusText] = useState('Idle');
+  const [selectedMaterial, setSelectedMaterial] = useState('hardwood_floor');
 
   // Three.js refs
   const sceneRef = useRef(null);
@@ -44,11 +46,20 @@ const CanvasViewer = () => {
       setStatusText(`Streaming: ${Math.round(data.progress)}%`);
     });
 
-    socketService.on('swap_complete', () => {
+    socketService.on('swap_complete', (data) => {
       setIsProcessing(false);
       setProgress(0);
       setStatusText('Render Complete');
-      // In a real app, update the texture here with data.finalImage
+
+      // Update the texture here with data.finalImage
+      if (data && data.finalImage && planeRef.current) {
+        new THREE.TextureLoader().load(data.finalImage, (texture) => {
+          planeRef.current.material.map = texture;
+          planeRef.current.material.wireframe = false;
+          planeRef.current.material.color.setHex(0xffffff); // reset color to white to show texture
+          planeRef.current.material.needsUpdate = true;
+        });
+      }
     });
 
     return () => {
@@ -160,7 +171,7 @@ const CanvasViewer = () => {
 
       // 2. Request fast render from GPU worker via WebSocket
       setStatusText('Requesting GPU Render...');
-      socketService.requestMaterialSwap({ material: 'hardwood_floor' });
+      socketService.requestMaterialSwap({ material: selectedMaterial });
 
     } catch (error) {
       console.error(error);
@@ -181,6 +192,37 @@ const CanvasViewer = () => {
         </div>
 
         <div className="controls">
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden-file-input"
+            accept="image/*"
+            onChange={(e) => {
+              if(e.target.files && e.target.files[0]) {
+                setStatusText('Image Uploaded (Mock)');
+                // In a real app, we would load this image onto the canvas
+              }
+            }}
+          />
+          <button
+            className="action-btn upload-btn"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isProcessing}
+          >
+            <UploadCloud size={18} /> Upload Image
+          </button>
+
+          <select
+            className="material-select"
+            value={selectedMaterial}
+            onChange={(e) => setSelectedMaterial(e.target.value)}
+            disabled={isProcessing}
+          >
+            <option value="hardwood_floor">Hardwood Floor</option>
+            <option value="marble_floor">Marble Floor</option>
+            <option value="tile_floor">Tile Floor</option>
+          </select>
+
           <button
             className="action-btn"
             onClick={handleSwapMaterial}
@@ -189,7 +231,7 @@ const CanvasViewer = () => {
             {isProcessing ? (
               <><Loader2 className="spin" size={18} /> Processing</>
             ) : (
-              'Swap Floors (Hardwood)'
+              'Swap Material'
             )}
           </button>
         </div>
