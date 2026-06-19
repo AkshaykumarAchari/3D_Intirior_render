@@ -18,8 +18,7 @@ class SocketService {
    */
   connect(token) {
     if (!token) {
-      console.error('[Socket] Connection failed: Missing JWT tenant token.');
-      return;
+      throw new Error('[Socket] Connection failed: Missing JWT tenant token.');
     }
 
     this.tenantToken = token;
