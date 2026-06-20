@@ -31,7 +31,7 @@ const CanvasViewer = () => {
 
       setStatusText('Connecting to WebSocket...');
       // Mock JWT token
-      socketService.connect('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.tenant_acme');
+      socketService.connect(import.meta.env.VITE_TENANT_ID || 'mock_tenant');
 
       setStatusText('Ready');
     };
