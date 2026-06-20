@@ -176,7 +176,7 @@
 }
 
 /* Desktop Styles */
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .dashboard-container {
     flex-direction: row;
   }
