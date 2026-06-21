@@ -30,11 +30,16 @@
   padding: 0;
 }
 
+html {
+  font-size: 16px; /* standard 16px base for rem calculations */
+}
+
 body {
   font-family: var(--font-family);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.5;
+  font-size: 0.875rem; /* 14px default font size */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
