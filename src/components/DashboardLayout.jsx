@@ -18,6 +18,7 @@ const DashboardLayout = ({ children, activeTab, onTabChange }) => {
   };
 
   return (
+    <div className="app-container">
     <div className="dashboard-container">
       {/* Mobile Header */}
       <div className="mobile-header">
@@ -96,6 +97,7 @@ const DashboardLayout = ({ children, activeTab, onTabChange }) => {
           {children}
         </div>
       </main>
+    </div>
     </div>
   );
 };

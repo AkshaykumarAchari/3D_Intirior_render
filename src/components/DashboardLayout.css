@@ -1,5 +1,13 @@
 /* DashboardLayout.css */
 
+/* Global container wrapping dashboard to allow max-width 1440px centering */
+.app-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: #000; /* Darker outer bg */
+}
+
 .dashboard-container {
   display: flex;
   height: 100vh;
@@ -8,6 +16,7 @@
   margin: 0 auto;
   overflow: hidden;
   background-color: var(--bg-primary);
+  position: relative;
 }
 
 /* Mobile Header */
