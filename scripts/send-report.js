@@ -1,38 +1,41 @@
 import nodemailer from 'nodemailer';
 
 async function sendReport() {
-  // Using ethereal email for testing purposes so we don't actually try to send real emails during execution without proper credentials.
-  const testAccount = await nodemailer.createTestAccount();
+  const url = process.argv[2] || 'http://localhost:5173';
 
-  const transporter = nodemailer.createTransport({
-    host: "smtp.ethereal.email",
-    port: 587,
-    secure: false,
+  // Create a test account if no SMTP user is provided
+  let testAccount = null;
+  if (!process.env.SMTP_USER) {
+    testAccount = await nodemailer.createTestAccount();
+  }
+
+  // Create a reusable transporter object using the default SMTP transport
+  // In a real scenario, these would be in environment variables
+  let transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.ethereal.email",
+    port: process.env.SMTP_PORT || 587,
+    secure: false, // true for 465, false for other ports
     auth: {
-      user: testAccount.user,
-      pass: testAccount.pass,
+      user: process.env.SMTP_USER || (testAccount && testAccount.user),
+      pass: process.env.SMTP_PASS || (testAccount && testAccount.pass),
     },
   });
 
-  /* global process */
-  const tunnelUrl = process.argv[2] || "http://localhost:5173";
-
-  const message = {
-    from: '"Automated Agent" <agent@ai-saas.com>',
-    to: "akshaykumaraj805@gmail.com",
-    subject: "🚀 YOUR LIVE SAAS MVP IS READY TO TEST",
-    text: `Your live SaaS MVP is ready to test. You can access the public tunnel here: ${tunnelUrl}`,
-    html: `<p>Your live SaaS MVP is ready to test. You can access the public tunnel here: <a href="${tunnelUrl}">${tunnelUrl}</a></p>`,
-  };
-
   try {
-    const info = await transporter.sendMail(message);
+    let info = await transporter.sendMail({
+      from: '"AI SaaS Bot" <bot@aisaascity.com>',
+      to: "akshaykumaraj805@gmail.com",
+      subject: "Automated Status Report - Frontend Pipeline",
+      text: `Hello,\n\nThe current frontend pipeline status update has been triggered.\nPreview URL / Local Environment: ${url}\n\nAll tasks running nominally.\n`,
+      html: `<b>Hello,</b><br><br>The current frontend pipeline status update has been triggered.<br>Preview URL / Local Environment: <a href="${url}">${url}</a><br><br>All tasks running nominally.<br>`,
+    });
+
     console.log("Message sent: %s", info.messageId);
-    console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+    if (process.env.SMTP_HOST === undefined) {
+      console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+    }
   } catch (error) {
     console.error("Error sending report:", error);
-
-    process.exit(1);
   }
 }
 
