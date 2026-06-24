@@ -201,6 +201,7 @@ const TourViewer = ({ editMode }) => {
       texture.dispose();
       renderer.dispose();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updateProjections]);
 
   // Update room texture when currentRoom changes
@@ -212,7 +213,7 @@ const TourViewer = ({ editMode }) => {
     setActivePin(null);
 
     // Simulate loading texture
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
       const canvas = document.createElement('canvas');
       canvas.width = 1024;
       canvas.height = 512;
@@ -235,7 +236,9 @@ const TourViewer = ({ editMode }) => {
       sphereRef.current.material.needsUpdate = true;
       setIsTransitioning(false);
     }, 500); // 500ms transition
-  }, [currentRoom]);
+
+    return () => clearTimeout(timerId);
+  }, [currentRoom, currentRoom.color]);
 
   const handleCanvasClick = (e) => {
     if (!editMode || !cameraRef.current || !mountRef.current) return;

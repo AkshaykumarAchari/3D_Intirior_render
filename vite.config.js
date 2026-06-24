@@ -7,4 +7,10 @@ export default defineConfig({
   server: {
     allowedHosts: true,
   },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.js'],
+    exclude: ['**/tests/*.spec.js', 'node_modules/**/*'],
+    globals: true,
+  },
 })
