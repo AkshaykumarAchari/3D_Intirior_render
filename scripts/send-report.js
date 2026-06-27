@@ -1,20 +1,33 @@
 import nodemailer from 'nodemailer';
 
 async function sendReport() {
-  // Using ethereal email for testing purposes so we don't actually try to send real emails during execution without proper credentials.
-  const testAccount = await nodemailer.createTestAccount();
+  let transporter;
 
-  const transporter = nodemailer.createTransport({
-    host: "smtp.ethereal.email",
-    port: 587,
-    secure: false,
-    auth: {
-      user: testAccount.user,
-      pass: testAccount.pass,
-    },
-  });
+  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: process.env.SMTP_PORT || 587,
+      secure: false,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+  } else {
+    // Using ethereal email for testing purposes so we don't actually try to send real emails during execution without proper credentials.
+    const testAccount = await nodemailer.createTestAccount();
 
-  /* global process */
+    transporter = nodemailer.createTransport({
+      host: "smtp.ethereal.email",
+      port: 587,
+      secure: false,
+      auth: {
+        user: testAccount.user,
+        pass: testAccount.pass,
+      },
+    });
+  }
+
   const tunnelUrl = process.argv[2] || "http://localhost:5173";
 
   const message = {
