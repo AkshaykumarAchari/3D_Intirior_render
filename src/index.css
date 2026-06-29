@@ -32,6 +32,7 @@
 
 body {
   font-family: var(--font-family);
+  font-size: 0.875rem;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.5;
