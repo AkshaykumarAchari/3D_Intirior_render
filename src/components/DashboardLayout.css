@@ -237,3 +237,10 @@
     padding: var(--spacing-lg);
   }
 }
+
+/* Extra small mobile screens */
+@media (max-width: 375px) {
+  .mobile-header {
+    padding: 0 var(--spacing-sm);
+  }
+}
