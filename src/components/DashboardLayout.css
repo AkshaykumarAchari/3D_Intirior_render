@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--spacing-sm);
   height: var(--header-height);
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
@@ -27,7 +27,7 @@
 
 .logo {
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--text-primary);
 }
 
@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: space-between;
   height: var(--header-height);
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--spacing-sm);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -92,7 +92,7 @@
 
 .sidebar-nav {
   flex: 1;
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-sm) 0;
   overflow-y: auto;
 }
 
@@ -105,11 +105,12 @@
 .nav-item a {
   display: flex;
   align-items: center;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
   color: var(--text-secondary);
   text-decoration: none;
   transition: all 0.2s;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: 0.875rem;
 }
 
 .nav-item a:hover {
@@ -124,7 +125,7 @@
 }
 
 .sidebar-footer {
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm);
   border-top: 1px solid var(--border-color);
 }
 
@@ -135,11 +136,11 @@
 
 .tenant-name {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .tenant-role {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
@@ -170,7 +171,7 @@
 
 .content-area {
   flex: 1;
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm);
   overflow-y: auto;
   position: relative;
 }
@@ -212,28 +213,28 @@
     align-items: center;
     justify-content: space-between;
     height: var(--header-height);
-    padding: 0 var(--spacing-lg);
+    padding: 0 var(--spacing-md);
     background-color: var(--bg-primary);
     border-bottom: 1px solid var(--border-color);
   }
 
   .header-title {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 600;
   }
 
   .user-profile {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-xs);
   }
 
   .user-name {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--text-secondary);
   }
 
   .content-area {
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md);
   }
 }
