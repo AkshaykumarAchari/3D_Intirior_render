@@ -7,4 +7,7 @@ export default defineConfig({
   server: {
     allowedHosts: true,
   },
+  test: {
+    exclude: ['**/tests/*.spec.js']
+  },
 })
