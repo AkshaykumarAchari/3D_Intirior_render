@@ -201,7 +201,7 @@ const TourViewer = ({ editMode }) => {
       texture.dispose();
       renderer.dispose();
     };
-  }, [updateProjections]);
+  }, [updateProjections, currentRoom.color]);
 
   // Update room texture when currentRoom changes
   useEffect(() => {
@@ -235,7 +235,7 @@ const TourViewer = ({ editMode }) => {
       sphereRef.current.material.needsUpdate = true;
       setIsTransitioning(false);
     }, 500); // 500ms transition
-  }, [currentRoom]);
+  }, [currentRoom, currentRoom.color]);
 
   const handleCanvasClick = (e) => {
     if (!editMode || !cameraRef.current || !mountRef.current) return;
